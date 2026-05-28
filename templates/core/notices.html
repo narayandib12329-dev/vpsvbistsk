@@ -1,0 +1,101 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Notice Board - VBIS Tinsukia{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header position-relative" style="background-image: linear-gradient(rgba(0, 48, 102, 0.85), rgba(0, 48, 102, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1470&auto=format&fit=crop');">
+    <div class="container position-relative z-1">
+        <h1 class="display-4 fw-bold mb-3 animation-pulse" style="animation-iteration-count: 1;">Notice Board</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Notices</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="position-absolute bottom-0 w-100" style="height: 50px; background: white; clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 100%);"></div>
+</div>
+
+<section class="py-5 bg-light min-vh-100">
+    <div class="container">
+
+        <!-- Scrolling Announcements Ticker -->
+        {% if notices %}
+        <div class="notice-ticker py-2 shadow-sm mb-5 rounded-3" style="background-color: #f8f9fa; border-left: 4px solid #ffc107;">
+            <div class="container d-flex align-items-center">
+                <span class="badge bg-primary rounded-pill px-3 py-2 me-3 fw-bold flex-shrink-0"><i class="fas fa-volume-up me-1"></i> Announcements</span>
+                <div class="ticker-wrap" style="overflow: hidden; flex: 1;">
+                    <div class="ticker-content" style="display: inline-block; white-space: nowrap; animation: tickerScroll 12s linear infinite;">
+                        {% for notice in notices %}
+                            <span class="text-dark me-5 fw-semibold">
+                                <i class="fas fa-caret-right text-warning me-1"></i> {{ notice.title }}
+                            </span>
+                        {% endfor %}
+                        {% for notice in notices %}
+                            <span class="text-dark me-5 fw-semibold">
+                                <i class="fas fa-caret-right text-warning me-1"></i> {{ notice.title }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            @keyframes tickerScroll {
+                0%   { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+            }
+            .ticker-wrap:hover .ticker-content {
+                animation-play-state: paused;
+            }
+        </style>
+        {% endif %}
+        
+        <div class="text-center mb-5">
+            <h6 class="text-primary fw-bold text-uppercase ls-1">Stay Informed</h6>
+            <h2 class="fw-bold display-6">Latest Announcements & Circulars</h2>
+            <div class="mx-auto bg-warning mt-3" style="width: 50px; height: 3px;"></div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm">
+                    <div class="list-group list-group-flush">
+                        {% for notice in notices %}
+                        <div class="list-group-item py-4 border-bottom px-0 hover-bg-light transition-all rounded px-3">
+                            <div class="d-flex w-100 justify-content-between align-items-center mb-2">
+                                <h5 class="mb-1 fw-bold text-dark d-flex align-items-center">
+                                    <i class="fas fa-bullhorn text-primary me-3 fs-4"></i> {{ notice.title }}
+                                </h5>
+                                <small class="text-muted fw-semibold bg-light px-3 py-1 rounded-pill border">
+                                    <i class="far fa-calendar-alt text-warning me-1"></i> {{ notice.date_posted|date:"d M Y" }}
+                                </small>
+                            </div>
+                            
+                            {% if notice.content_text %}
+                            <p class="mb-3 text-secondary ps-5">{{ notice.content_text|linebreaksbr }}</p>
+                            {% endif %}
+                            
+                            {% if notice.content_file %}
+                            <div class="ps-5 mt-3">
+                                <a href="{{ notice.content_file.url }}" target="_blank" class="btn btn-sm btn-outline-danger fw-bold rounded-pill px-3 transition-all hover-primary">
+                                    <i class="fas fa-file-pdf me-2"></i> Download Attachment
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% empty %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-clipboard-list display-1 text-muted mb-3" style="opacity: 0.2;"></i>
+                            <h4 class="text-muted">No notices at the moment.</h4>
+                            <p class="text-muted">Any new announcements will appear here.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

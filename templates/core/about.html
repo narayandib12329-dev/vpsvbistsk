@@ -1,0 +1,87 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}About Us - VBIS Tinsukia{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header position-relative" style="background-image: linear-gradient(rgba(0, 48, 102, 0.85), rgba(0, 48, 102, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1470&auto=format&fit=crop');">
+    <div class="container position-relative z-1">
+        <h1 class="display-4 fw-bold mb-3 animation-pulse" style="animation-iteration-count: 1;">About VBIS</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">About Us</li>
+            </ol>
+        </nav>
+    </div>
+    <!-- Decorative bottom curve -->
+    <div class="position-absolute bottom-0 w-100" style="height: 50px; background: white; clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 100%);"></div>
+</div>
+
+<!-- Introduction -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center gx-5">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="position-relative">
+                    {% if about and about.get_image %}
+                    <img src="{{ about.get_image }}" class="img-fluid rounded-4 shadow-lg w-100" style="object-fit:cover; height:450px;" alt="School Building">
+                    {% else %}
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1532&auto=format&fit=crop" class="img-fluid rounded-4 shadow-lg w-100" style="object-fit:cover; height:450px;" alt="School Building">
+                    {% endif %}
+                    
+                    <div class="position-absolute bottom-0 end-0 bg-warning text-dark p-4 rounded-4 shadow w-50 m-n4 d-none d-md-block" style="transform: translate(20%, 20%); z-index: 2;">
+                        <h3 class="fw-bold mb-0">{{ about.years_of_excellence|default:"30+ Years" }}</h3>
+                        <p class="mb-0 fw-semibold">of Educational Excellence</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-md-0">
+                <h6 class="text-primary text-uppercase fw-bold ls-1 mb-2">Our Introduction</h6>
+                <h2 class="display-6 fw-bold mb-4">{{ about.intro_title|default:"Vidya Bharati International School" }}</h2>
+                <p class="lead text-muted mb-4">{{ about.intro_desc_1|default:"Located in the serene surroundings of Village Ahukhat, Near Dangaria Baba Mandir, Balugada P.O-Hukanpukhuri, Tinsukia -786146 Assam, our institution stands as a lighthouse of knowledge and character building." }}</p>
+                <p class="text-secondary mb-4">{{ about.intro_desc_2|default:"We believe that education goes beyond textbooks. Rooted deeply in the CBSE curriculum while embracing the NEP 2020 guidelines, we are dedicated to forging individuals who are not only academically proficient but also ethically sound." }}</p>
+                
+                <div class="card bg-light border-0 border-start border-5 border-primary mt-4">
+                    <div class="card-body py-4">
+                        <i class="fas fa-quote-left fs-3 text-warning mb-3"></i>
+                        <h4 class="text-dark fw-bold fst-italic">{{ about.quote_text|default:'"Every individual is not only flesh & bones but also a spirit"' }}</h4>
+                        <p class="text-muted text-end mb-0 fw-semibold">{{ about.quote_author|default:"- Our Guiding Philosophy" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vision & Mission -->
+<section class="py-5 bg-light mt-5">
+    <div class="container py-4">
+        <div class="row g-5">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100 p-4 p-md-5 rounded-4 hover-primary transition-all">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-eye fs-3"></i>
+                        </div>
+                        <h3 class="fw-bold m-0">{{ about.vision_title|default:"Our Vision" }}</h3>
+                    </div>
+                    <p class="text-muted fs-5">{{ about.vision_desc|default:"To emerge as a premier educational institution that nurtures holistic leaders capable of making a positive impact on the world, deeply rooted in Indian culture yet global in perspective." }}</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100 p-4 p-md-5 rounded-4 transition-all">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-warning text-dark rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-bullseye fs-3"></i>
+                        </div>
+                        <h3 class="fw-bold m-0">{{ about.mission_title|default:"Our Mission" }}</h3>
+                    </div>
+                    <p class="text-muted fs-5">{{ about.mission_desc|default:"To foster a vibrant learning environment that promotes critical thinking, ethical integrity, and academic rigor, ensuring every child achieves their highest potential across all dimensions." }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

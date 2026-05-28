@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Facilities - VBIS Tinsukia{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header position-relative" style="background-image: linear-gradient(rgba(0, 48, 102, 0.85), rgba(0, 48, 102, 0.85)), url('https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=1470&auto=format&fit=crop');">
+    <div class="container position-relative z-1">
+        <h1 class="display-4 fw-bold mb-3 animation-pulse" style="animation-iteration-count: 1;">World-Class Facilities</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Facilities</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="position-absolute bottom-0 w-100" style="height: 50px; background: white; clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 100%);"></div>
+</div>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-primary fw-bold text-uppercase ls-1">Our Infrastructure</h6>
+            <h2 class="fw-bold display-6">Providing the Best for Our Students</h2>
+            <div class="mx-auto bg-warning mt-3" style="width: 50px; height: 3px;"></div>
+        </div>
+
+        <div class="row g-4">
+            {% for item in facilities %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-primary transition-all">
+                    <img src="{{ item.get_image }}" class="card-img-top" alt="{{ item.title }}" style="height: 220px; object-fit: cover;">
+                    <div class="card-body p-4 position-relative">
+                        <div class="{% cycle 'bg-primary text-white' 'bg-warning text-dark' 'bg-success text-white' 'bg-danger text-white' 'bg-info text-dark' %} rounded-circle d-flex justify-content-center align-items-center position-absolute border border-3 border-white" style="width: 65px; height: 65px; top: -32px; right: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                            <i class="{{ item.icon_class }} fs-4"></i>
+                        </div>
+                        <h4 class="fw-bold mt-2 text-dark">{{ item.title }}</h4>
+                        <p class="text-muted mb-0">{{ item.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-building display-1 text-muted mb-3" style="opacity: 0.2;"></i>
+                <h4 class="text-muted">Facilities are being updated.</h4>
+                <p class="text-muted">Please check back later!</p>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+{% endblock %}

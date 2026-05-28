@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Vidya Bharati International School Tinsukia{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    {% load static %}
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'img/logo.png' %}" type="image/png">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="bg-primary text-white py-2 d-none d-lg-block top-bar-custom">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="small fw-semibold">
+                <i class="fas fa-phone-alt me-2 text-warning"></i> {% if site_config %}{{ site_config.phone }}{% else %}0374-2910141 | (+91) 8099525547{% endif %} 
+                <span class="mx-3 fw-light">|</span> 
+                <i class="fas fa-envelope me-2 text-warning"></i> {% if site_config %}{{ site_config.email }}{% else %}vbistsk@gmail.com{% endif %}
+            </div>
+            <div>
+                {% for link in social_links %}
+                <a href="{{ link.url }}" target="_blank" class="text-white me-3 social-icon"><i class="{{ link.icon_class }}"></i></a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-xl navbar-light bg-white sticky-top shadow-sm main-nav py-2">
+        <div class="container-fluid px-2 px-md-4 px-xl-5">
+            <!-- Brand container with max-width to protect hamburger menu -->
+            <a class="navbar-brand d-flex align-items-center m-0 pe-2" href="{% url 'home' %}" style="max-width: calc(100% - 60px);">
+                <img src="{% if site_config %}{{ site_config.get_logo }}{% else %}{% static 'img/logo.png' %}{% endif %}" alt="VBIS Logo" class="me-2 me-md-3 flex-shrink-0" style="width: clamp(50px, 8vw, 70px); height: auto;">
+                <div class="d-flex flex-column justify-content-center text-wrap pe-2">
+                    <span class="fw-bold text-primary mb-1" style="line-height: 1.2; font-size: clamp(0.9rem, 2vw, 1.4rem); white-space: nowrap;">{% if site_config %}{{ site_config.school_name }}{% else %}Vidya Bharati International School Tinsukia{% endif %}</span>
+                    <span class="text-secondary fw-semibold d-none d-md-block mb-1" style="font-size: 0.75rem; line-height: 1.3;">{% if site_config %}{{ site_config.slogan }}{% else %}An English Medium Co-ed. Sr. Secondary School Affiliated to CBSE New Delhi{% endif %}</span>
+                    <span class="text-dark fw-bold d-none d-md-block" style="font-size: 0.75rem; line-height: 1.3;">Affiliation No: {% if site_config %}{{ site_config.affiliation_no }}{% else %}230330{% endif %} &nbsp;|&nbsp; School Code: {% if site_config %}{{ site_config.school_code }}{% else %}35622{% endif %}</span>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler border-0 shadow-none px-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-bold align-items-center" style="font-size: 0.85rem;">
+                    {% for item in header_menu %}
+                    <li class="nav-item">
+                        <a class="nav-link px-1 px-xxl-2 hover-primary text-nowrap" href="{% if '/' in item.url or 'http' in item.url %}{{ item.url }}{% else %}{% url item.url %}{% endif %}" style="letter-spacing: -0.2px;">{{ item.title }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3 mt-auto border-top border-primary border-5">
+        <div class="container mt-4">
+            <div class="row">
+                <!-- About Column -->
+                <div class="col-lg-4 mb-4 pe-lg-5">
+                    <h5 class="text-warning fw-bold mb-3 d-flex align-items-center">
+                        <i class="fas fa-book-reader me-2"></i> VBIS Tinsukia
+                    </h5>
+                    <p class="text-light" style="opacity: 0.85; line-height: 1.8;">
+                        "Every individual is not only flesh & bones but also a spirit."<br><br>
+                        Committed to providing holistic education and nurturing future leaders through academic excellence.
+                    </p>
+                </div>
+                
+                <!-- Quick Links Column -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3 text-white">Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="{% url 'about' %}" class="text-decoration-none"><i class="fas fa-chevron-right me-2 small text-warning"></i> About Us</a></li>
+                        <li class="mb-2"><a href="{% url 'admission' %}" class="text-decoration-none"><i class="fas fa-chevron-right me-2 small text-warning"></i> Admission Process</a></li>
+                        <li class="mb-2"><a href="{% url 'career' %}" class="text-decoration-none"><i class="fas fa-chevron-right me-2 small text-warning"></i> Career</a></li>
+                        <li class="mb-2"><a href="{% url 'notices' %}" class="text-decoration-none"><i class="fas fa-chevron-right me-2 small text-warning"></i> Notice Board</a></li>
+                        <li class="mb-2"><a href="{% url 'mandatory_disclosure' %}" class="text-decoration-none"><i class="fas fa-chevron-right me-2 small text-warning"></i> Mandatory Disclosure</a></li>
+                        <li class="mb-2"><a href="{% url 'contact' %}" class="text-decoration-none"><i class="fas fa-chevron-right me-2 small text-warning"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info Column -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="fw-bold mb-3 text-white">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fas fa-map-marker-alt mt-1 me-3 text-warning fs-5"></i> 
+                            <span class="text-light" style="opacity: 0.85;">{% if site_config %}{{ site_config.address }}{% else %}Village Ahukhat, Near Dangaria Baba Mandir, Balugada P.O-Hukanpukhuri, Tinsukia -786146 Assam.{% endif %}</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-phone mt-1 me-3 text-warning fs-5"></i> 
+                            <span class="text-light" style="opacity: 0.85;">{% if site_config %}{{ site_config.phone }}{% else %}0374-2910141 | (+91) 8099525547{% endif %}</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-envelope mt-1 me-3 text-warning fs-5"></i> 
+                            <span class="text-light" style="opacity: 0.85;">{% if site_config %}{{ site_config.email }}{% else %}vbistsk@gmail.com{% endif %}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <hr class="border-secondary mt-4 mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <small class="text-light" style="opacity: 0.7;">&copy; {% now "Y" %} {% if site_config %}{{ site_config.school_name }}{% else %}Vidya Bharati International School Tinsukia{% endif %}. All Rights Reserved.</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <!-- WhatsApp Chat Button -->
+                    {% if not site_config or site_config.is_whatsapp_enabled %}
+                    <a href="https://wa.me/{% if site_config %}{{ site_config.whatsapp_number }}?text={{ site_config.whatsapp_message|urlencode }}{% else %}918099525547{% endif %}" target="_blank" class="btn btn-outline-success btn-sm rounded-pill px-3">
+                        <i class="fab fa-whatsapp me-1"></i> Chat with us
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Action Button -->
+    {% if not site_config or site_config.is_whatsapp_enabled %}
+    <a href="https://wa.me/{% if site_config %}{{ site_config.whatsapp_number }}?text={{ site_config.whatsapp_message|urlencode }}{% else %}918099525547{% endif %}" target="_blank" class="whatsapp-float bg-success text-white d-flex justify-content-center align-items-center shadow-lg" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp fs-3"></i>
+    </a>
+    {% endif %}
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" title="Back to Top" style="
+        display: none;
+        position: fixed;
+        bottom: 100px;
+        right: 25px;
+        z-index: 999;
+        width: 48px;
+        height: 48px;
+        border: none;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #003066, #0056b3);
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 48, 102, 0.4);
+        transition: all 0.3s ease;
+        opacity: 0;
+    ">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <script>
+        (function() {
+            const btn = document.getElementById('scrollToTopBtn');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 400) {
+                    btn.style.display = 'block';
+                    setTimeout(() => { btn.style.opacity = '1'; }, 10);
+                } else {
+                    btn.style.opacity = '0';
+                    setTimeout(() => { btn.style.display = 'none'; }, 300);
+                }
+            });
+            btn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            btn.addEventListener('mouseenter', function() {
+                btn.style.transform = 'scale(1.15)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                btn.style.transform = 'scale(1)';
+            });
+        })();
+    </script>
+    <!-- jQuery (Needed for some interactive elements if required later, but using vanilla JS mostly) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+    <!-- Admission Popup Modal -->
+    {% if admission_popup %}
+    <div class="modal fade" id="admissionPopupModal" tabindex="-1" aria-labelledby="admissionPopupLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-body p-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-white rounded-circle p-2 shadow-sm" data-bs-dismiss="modal" aria-label="Close" style="z-index: 10;"></button>
+                    <div class="row g-0">
+                        {% if admission_popup.get_image %}
+                        <div class="col-md-5 d-none d-md-block">
+                            <img src="{{ admission_popup.get_image }}" alt="Admission" class="img-fluid h-100 w-100" style="object-fit: cover;">
+                        </div>
+                        <div class="col-md-7">
+                        {% else %}
+                        <div class="col-12">
+                        {% endif %}
+                            <div class="p-4 p-md-5 text-center">
+                                <div class="mb-4">
+                                    <span class="badge bg-danger rounded-pill px-3 py-2 fs-6 animation-pulse"><i class="fas fa-bell me-1"></i> Admissions Open</span>
+                                </div>
+                                <h2 class="fw-bold text-primary display-6 mb-3">{{ admission_popup.title }}</h2>
+                                <p class="text-secondary mb-4 fs-5" style="line-height: 1.7;">{{ admission_popup.description|linebreaksbr }}</p>
+                                <a href="{{ admission_popup.button_link }}" class="btn btn-warning btn-lg rounded-pill px-5 fw-bold text-dark shadow-sm mb-3">
+                                    <i class="fas fa-graduation-cap me-2"></i> {{ admission_popup.button_text }}
+                                </a>
+                                <p class="text-muted small mt-3 mb-0"><i class="fas fa-phone me-1"></i> Call: 0374-2910141 | (+91) 8099525547</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!sessionStorage.getItem('admissionPopupShown')) {
+                setTimeout(function() {
+                    var popup = new bootstrap.Modal(document.getElementById('admissionPopupModal'));
+                    popup.show();
+                    sessionStorage.setItem('admissionPopupShown', 'true');
+                }, 1500);
+            }
+        });
+    </script>
+    {% endif %}
+
+    {% block extra_scripts %}{% endblock %}
+    
+</body>
+</html>

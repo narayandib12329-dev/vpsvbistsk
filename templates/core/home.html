@@ -1,0 +1,511 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}VBIS Tinsukia - Excellence with Honour{% endblock %}
+
+{% block extra_head %}
+<!-- Custom CSS for Home Page specific animations -->
+<style>
+    .hero-slider .carousel-item {
+        height: 75vh;
+        min-height: 450px;
+        background-color: #2b3e50;
+        background-size: cover;
+        background-position: center;
+    }
+    .hero-slider .carousel-caption {
+        bottom: 30%;
+        background: rgba(0, 48, 102, 0.75);
+        padding: 2.5rem;
+        border-radius: 10px;
+        max-width: 700px;
+        margin: 0 auto;
+        transform: translateY(20px);
+        opacity: 0;
+        animation: fadeUp 1s ease forwards 0.5s;
+    }
+    
+    @keyframes fadeUp {
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .highlight-card {
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        border-radius: 12px;
+        overflow: visible;
+        margin-top: 40px;
+    }
+    .highlight-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 48, 102, 0.15);
+    }
+    .highlight-icon-wrap {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: -40px auto 20px;
+        background: #fff;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .principal-msg-img {
+        border-radius: 50%;
+        box-shadow: 0 20px 40px rgba(0, 48, 102, 0.25);
+        border: 10px solid #fff;
+        transition: transform 0.4s ease;
+    }
+    .principal-msg-img:hover {
+        transform: scale(1.05);
+    }
+    .event-card img {
+        height: 200px;
+        object-fit: cover;
+    }
+    .notice-ticker {
+        background-color: #f8f9fa;
+        border-left: 4px solid #ffc107;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Global Site Loader -->
+{% if site_loader and site_loader.is_active and site_loader.get_image %}
+<div id="vbis-loader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffffff; z-index: 99999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease-out;">
+    <img src="{{ site_loader.get_image }}" alt="Loading..." style="width: 150px; height: auto; animation: pulseLoader 1.5s infinite ease-in-out;">
+</div>
+<style>
+    @keyframes pulseLoader {
+        0% { transform: scale(0.95); opacity: 0.8; }
+        50% { transform: scale(1.05); opacity: 1; }
+        100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    body.loading-active {
+        overflow: hidden;
+    }
+</style>
+<script>
+    document.body.classList.add('loading-active');
+    window.addEventListener('load', function() {
+        const loader = document.getElementById('vbis-loader');
+        if(loader) {
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    document.body.classList.remove('loading-active');
+                }, 500);
+            }, 800); // 800ms minimum display time
+        }
+    });
+</script>
+{% endif %}
+
+<!-- Hero Slider -->
+<div id="heroCarousel" class="carousel slide hero-slider carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+    {% if sliders %}
+    <div class="carousel-indicators">
+        {% for slider in sliders %}
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active" aria-current="true"{% endif %} aria-label="Slide {{ forloop.counter }}"></button>
+        {% endfor %}
+    </div>
+    
+    <div class="carousel-inner">
+        {% for slider in sliders %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{{ slider.get_image }}');">
+            <div class="carousel-caption">
+                <h1 class="display-4 fw-bold text-white mb-3 text-uppercase">{{ slider.title }}</h1>
+                <p class="fs-5 text-light mb-4{% if not slider.is_outline_button %} text-warning{% endif %}">{{ slider.subtitle }}</p>
+                {% if slider.button_text %}
+                <a href="{% if slider.button_link.startswith == '/' or 'http' in slider.button_link %}{{ slider.button_link }}{% else %}{% url slider.button_link|default:'home' %}{% endif %}" class="btn {% if slider.is_outline_button %}btn-outline-light{% else %}btn-warning text-dark{% endif %} btn-lg rounded-pill px-5 fw-bold shadow-sm slide-btn">
+                    {{ slider.button_text }}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Fallback if no sliders added yet -->
+    <div class="carousel-inner">
+        <div class="carousel-item active" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1470&auto=format&fit=crop');">
+            <div class="carousel-caption">
+                <h1 class="display-4 fw-bold text-white mb-3 text-uppercase">Welcome to VBIS</h1>
+                <p class="fs-5 text-light mb-4 text-warning">Please add sliders from the admin panel.</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon shadow" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon shadow" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<!-- Notice Ticker (Latest Notice) -->
+{% if notices %}
+<div class="notice-ticker py-2 shadow-sm mb-5">
+    <div class="container d-flex align-items-center">
+        <span class="badge bg-danger rounded-pill px-3 py-2 me-3 fw-bold animation-pulse flex-shrink-0"><i class="fas fa-bell me-1"></i> Latest Update</span>
+        <div class="ticker-wrap" style="overflow: hidden; flex: 1;">
+            <div class="ticker-content" style="display: inline-block; white-space: nowrap; animation: tickerScroll 12s linear infinite;">
+                {% for notice in notices %}
+                    <a href="{% url 'notices' %}" class="text-decoration-none text-dark me-5 hover-primary fw-semibold">
+                        <i class="fas fa-caret-right text-primary me-1"></i> {{ notice.title }}
+                    </a>
+                {% endfor %}
+                {% for notice in notices %}
+                    <a href="{% url 'notices' %}" class="text-decoration-none text-dark me-5 hover-primary fw-semibold">
+                        <i class="fas fa-caret-right text-primary me-1"></i> {{ notice.title }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    @keyframes tickerScroll {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .ticker-wrap:hover .ticker-content {
+        animation-play-state: paused;
+    }
+</style>
+{% endif %}
+
+<!-- Dynamic Quick Links Menu -->
+{% if quick_links %}
+<div class="quick-links-bar bg-white shadow-sm py-3 border-bottom border-warning" style="border-width: 3px !important; z-index: 10; position: relative;">
+    <div class="container d-flex flex-wrap justify-content-center gap-3">
+        {% for link in quick_links %}
+        <a href="{{ link.url }}" target="{{ link.target }}" class="btn btn-primary rounded-pill fw-bold px-4 py-2 text-uppercase d-flex align-items-center hover-lift" style="transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,48,102,0.1);">
+            <i class="{{ link.icon }} me-2"></i> {{ link.title }}
+        </a>
+        {% endfor %}
+    </div>
+</div>
+<style>
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0,48,102,0.2) !important;
+    }
+</style>
+{% endif %}
+
+<!-- Quick Highlights Section -->
+<section class="py-5 bg-light" style="position: relative; z-index: 10;">
+    <div class="container pt-4">
+        <div class="row g-4 px-2 px-md-0">
+            <!-- Card 1 -->
+            <div class="col-lg-4 col-md-6 mt-0">
+                <div class="card highlight-card h-100 text-center bg-white p-4">
+                    <div class="highlight-icon-wrap text-primary">
+                        <i class="fas fa-book-open fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-primary">Academic Excellence</h4>
+                    <p class="text-muted">Comprehensive CBSE curriculum from Nursery to Class XII following NEP 2020 guidelines.</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="col-lg-4 col-md-6 mt-0">
+                <div class="card highlight-card h-100 text-center bg-white p-4">
+                    <div class="highlight-icon-wrap text-success">
+                        <i class="fas fa-child fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-success">Holistic Development</h4>
+                    <p class="text-muted">Focusing on physical, mental, and spiritual growth to build responsible global citizens.</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="col-lg-4 col-md-12 mt-md-0 mt-lg-0">
+                <div class="card highlight-card h-100 text-center bg-white p-4">
+                    <div class="highlight-icon-wrap text-warning">
+                        <i class="fas fa-flask fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-warning text-dark">Modern Facilities</h4>
+                    <p class="text-muted">Equipped with smart classes, advanced science & computer labs, and a huge playground.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- Kindergarten Section -->
+{% if kindergarten %}
+<section class="py-5" style="background-color: #fff9f0;">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0 order-2 order-lg-1">
+                <div class="pe-lg-4">
+                    <h6 class="text-warning text-uppercase fw-bold ls-1 mb-2">{{ kindergarten.subtitle }}</h6>
+                    <h2 class="display-5 fw-bold text-dark mb-4">{{ kindergarten.title }}</h2>
+                    <p class="lead text-secondary mb-4" style="line-height: 1.8;">{{ kindergarten.description|linebreaksbr }}</p>
+                    <a href="{% url 'facilities' %}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold text-dark shadow-sm">Explore More <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-6 order-1 order-lg-2 mb-5 mb-lg-0">
+                <div class="position-relative">
+                    <div class="bg-warning position-absolute rounded-4 w-100 h-100" style="top: 15px; left: -15px; opacity: 0.3; z-index: 0;"></div>
+                    <img src="{{ kindergarten.get_image }}" alt="Kindergarten" class="img-fluid rounded-4 shadow position-relative" style="z-index: 1; border: 8px solid white;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+<!-- Messages Section -->
+<section class="py-5 my-5">
+    <div class="container">
+        <!-- Message from Chairman -->
+        <div class="row align-items-center mb-5 pb-4 gx-5 flex-row-reverse">
+            <div class="col-lg-5 mb-4 mb-lg-0 d-flex justify-content-center position-relative">
+                <div class="bg-success rounded-circle position-absolute d-none d-lg-block" style="width: 300px; height: 300px; top: 10%; right: 5%; z-index:-1; opacity:0.2;"></div>
+                <div class="bg-primary rounded-circle position-absolute d-none d-lg-block" style="width: 300px; height: 300px; bottom: 0; left: 5%; z-index:-1; opacity:0.1;"></div>
+                {% if chairman and chairman.get_image %}
+                <img src="{{ chairman.get_image }}" alt="Chairman" class="img-fluid principal-msg-img" style="width: 380px; height: 380px; object-fit: cover; object-position: center top;">
+                {% else %}
+                <img src="{% static 'img/chairman.jpg' %}" alt="Chairman" class="img-fluid principal-msg-img" style="width: 380px; height: 380px; object-fit: cover; object-position: center top;">
+                {% endif %}
+            </div>
+            <div class="col-lg-7 text-lg-end">
+                <h6 class="text-success text-uppercase fw-bold mb-2 ls-1">Message from Chairman</h6>
+                <h2 class="fw-bold mb-4 display-6">{% if chairman %}{{ chairman.heading }}{% else %}Empowering the Next Generation{% endif %}</h2>
+                <i class="fas fa-quote-right fs-1 text-light mb-3" style="opacity:0.3;"></i>
+                <p class="lead text-muted fst-italic mb-4">"{% if chairman %}{{ chairman.message }}{% else %}Our vision is to cultivate an environment where traditional values meet modern educational practices. We believe in providing the necessary infrastructure and resources to ensure our students excel in every sphere of life.{% endif %}"</p>
+                <div class="d-flex align-items-center justify-content-lg-end">
+                    <div class="text-lg-end">
+                        <h5 class="fw-bold text-dark mb-0">{% if chairman %}{{ chairman.name }}{% else %}Shri. Jagdish Gupta{% endif %}</h5>
+                        <p class="text-success small mb-0 fw-semibold">{% if chairman %}{{ chairman.designation }}{% else %}Chairman, VBIS Tinsukia{% endif %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="text-muted my-5" style="opacity: 0.1">
+
+        <!-- Message from Principal -->
+        <div class="row align-items-center mb-5 mt-4 gx-5">
+            <div class="col-lg-5 mb-4 mb-lg-0 d-flex justify-content-center position-relative">
+                <div class="bg-warning rounded-circle position-absolute d-none d-lg-block" style="width: 300px; height: 300px; top: 10%; left: 5%; z-index:-1; opacity:0.8;"></div>
+                <div class="bg-primary rounded-circle position-absolute d-none d-lg-block" style="width: 300px; height: 300px; bottom: 0; right: 5%; z-index:-1; opacity:0.1;"></div>
+                <img src="{% static 'img/principal.jpg' %}" alt="Principal" class="img-fluid principal-msg-img" style="width: 380px; height: 380px; object-fit: cover; object-position: center top;">
+            </div>
+            <div class="col-lg-7">
+                <h6 class="text-primary text-uppercase fw-bold mb-2 ls-1">Message from Principal</h6>
+                <h2 class="fw-bold mb-4 display-6">Nurturing Minds, Shaping Futures</h2>
+                <i class="fas fa-quote-left fs-1 text-light mb-3" style="opacity:0.3;"></i>
+                <p class="lead text-muted fst-italic mb-4">"Education is not preparation for life; education is life itself. At VBIS Tinsukia, we are committed to providing a stimulating learning environment that encourages curiosity, critical thinking, and a lifelong love for learning."</p>
+                <p class="text-secondary mb-4">We strive to instill values that will guide our students through life. Our dedicated faculty ensures that every child receives the attention they need to flourish academically and personally.</p>
+                <div class="d-flex align-items-center">
+                    <div class="me-3">
+                        <h5 class="fw-bold text-dark mb-0">Shri. R.R. Prasad</h5>
+                        <p class="text-primary small mb-0 fw-semibold">Principal, VBIS Tinsukia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Special Programs Section -->
+{% if special_programs %}
+{% for program in special_programs %}
+<section class="py-5 {% if forloop.counter0|divisibleby:2 %}bg-white{% else %}bg-light{% endif %}">
+    <div class="container py-4">
+        <div class="row align-items-center {% if forloop.counter0|divisibleby:2 %}flex-row{% else %}flex-row-reverse{% endif %}">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="{% if forloop.counter0|divisibleby:2 %}pe-lg-5{% else %}ps-lg-5{% endif %}">
+                    <h6 class="text-primary text-uppercase fw-bold ls-1 mb-2">{{ program.subtitle }}</h6>
+                    <h2 class="display-6 fw-bold text-dark mb-4">{{ program.title }}</h2>
+                    <p class="lead text-secondary mb-4" style="line-height: 1.8;">{{ program.description|linebreaksbr }}</p>
+                    {% if program.button_text %}
+                    <a href="{% if program.button_link.startswith == '/' or 'http' in program.button_link %}{{ program.button_link }}{% else %}{% url program.button_link|default:'home' %}{% endif %}" class="btn {% if forloop.counter0|divisibleby:2 %}btn-primary{% else %}btn-warning text-dark{% endif %} rounded-pill px-4 py-2 fw-bold shadow-sm">
+                        {{ program.button_text }} <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 mb-5 mb-lg-0 text-center">
+                <div class="position-relative d-inline-block">
+                    <div class="{% if forloop.counter0|divisibleby:2 %}bg-primary{% else %}bg-warning{% endif %} position-absolute rounded-4 w-100 h-100" style="top: 20px; {% if forloop.counter0|divisibleby:2 %}left: 20px;{% else %}right: 20px;{% endif %} opacity: 0.15; z-index: 0;"></div>
+                    <img src="{{ program.get_image }}" alt="{{ program.title }}" class="img-fluid rounded-4 shadow-lg position-relative" style="z-index: 1; border: 8px solid white; max-height: 400px; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endfor %}
+{% endif %}
+
+
+<!-- Stats Counter -->
+<section class="py-5 bg-primary text-white bg-gradient">
+    <div class="container py-4">
+        <div class="row text-center g-4">
+            <div class="col-md-3 col-6">
+                <i class="fas fa-user-graduate display-4 mb-3 text-warning"></i>
+                <h2 class="display-5 fw-bold counter" data-target="1500">0</h2>
+                <p class="fs-5 text-light">Happy Students</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <i class="fas fa-chalkboard-teacher display-4 mb-3 text-warning"></i>
+                <h2 class="display-5 fw-bold counter" data-target="85">0</h2>
+                <p class="fs-5 text-light">Expert Teachers</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <i class="fas fa-chalkboard display-4 mb-3 text-warning"></i>
+                <h2 class="display-5 fw-bold counter" data-target="45">0</h2>
+                <p class="fs-5 text-light">Smart Classes</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <i class="fas fa-futbol display-4 mb-3 text-warning"></i>
+                <h2 class="display-5 fw-bold counter" data-target="15">0</h2>
+                <p class="fs-5 text-light">Sports & Clubs</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Events & Notices -->
+<section class="py-5 my-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-primary fw-bold text-uppercase ls-1">Stay Updated</h6>
+            <h2 class="fw-bold display-6">Latest News & Events</h2>
+            <div class="mx-auto bg-warning mt-3" style="width: 50px; height: 3px;"></div>
+        </div>
+        
+        <div class="row g-5">
+            <!-- Events -->
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold fs-4 m-0"><i class="fas fa-calendar-alt text-primary me-2"></i>Upcoming Events</h3>
+                </div>
+                
+                <div class="row g-4">
+                    {% for event in events %}
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm event-card h-100 rounded-3 overflow-hidden">
+                            {% if event.image %}
+                                <img src="{{ event.image.url }}" class="card-img-top" alt="{{ event.title }}">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1511629091441-ee46146481b6?q=80&w=1470&auto=format&fit=crop" class="card-img-top" alt="Default Event">
+                            {% endif %}
+                            <div class="card-body p-4 position-relative">
+                                <div class="bg-primary text-white position-absolute top-0 start-0 px-3 py-2 fw-bold text-center" style="transform: translateY(-50%); margin-left:1.5rem; border-radius: 8px;">
+                                    {{ event.date|date:"d" }}<br><small>{{ event.date|date:"M" }}</small>
+                                </div>
+                                <h5 class="card-title fw-bold mt-3"><a href="#" class="text-dark text-decoration-none hover-primary">{{ event.title }}</a></h5>
+                                <p class="card-text text-muted small mt-2">{{ event.description|truncatewords:15 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="alert alert-info border-0 shadow-sm"><i class="fas fa-info-circle me-2"></i> No upcoming events scheduled at the moment.</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Notice Board -->
+            <div class="col-lg-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold fs-4 m-0"><i class="fas fa-clipboard-list text-primary me-2"></i>Notice Board</h3>
+                    <a href="{% url 'notices' %}" class="btn btn-sm btn-outline-primary rounded-pill px-3">View All</a>
+                </div>
+                
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                    <div class="card-header bg-primary text-white py-3 fw-bold border-0 fs-5">
+                        Announcements
+                    </div>
+                    <div class="card-body p-0" style="height: 350px;">
+                        <marquee direction="up" scrollamount="8" onmouseover="this.stop();" onmouseout="this.start();" style="height: 100%; border: none;">
+                            <ul class="list-group list-group-flush mb-0 pt-2 pb-2">
+                                {% for notice in notices %}
+                                <li class="list-group-item p-3 border-bottom d-flex align-items-start hover-bg-light transition-all" style="border-right: none; border-left: none; background: transparent;">
+                                    <div class="me-3 text-center" style="min-width: 50px;">
+                                        <span class="d-block fw-bold text-primary fs-5">{{ notice.date_posted|date:"d" }}</span>
+                                        <span class="d-block small text-muted text-uppercase">{{ notice.date_posted|date:"M" }}</span>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1 fw-bold"><a href="{% url 'notices' %}" class="text-dark text-decoration-none hover-primary">{{ notice.title }}</a></h6>
+                                        {% if notice.content_file %}
+                                            <a href="{{ notice.content_file.url }}" target="_blank" class="badge bg-danger rounded-pill fw-normal text-decoration-none mt-1"><i class="fas fa-file-pdf me-1"></i> Download PDF</a>
+                                        {% endif %}
+                                    </div>
+                                </li>
+                                {% empty %}
+                                <li class="list-group-item p-4 text-center text-muted" style="border: none;">
+                                    No announcements available.
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </marquee>
+                    </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white position-relative" style="background-image: linear-gradient(rgba(0, 48, 102, 0.85), rgba(0, 48, 102, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1470&auto=format&fit=crop'); background-attachment: fixed; background-size: cover; background-position: center;">
+    <div class="container py-5 text-center">
+        <h2 class="display-5 fw-bold mb-4">Join Vidya Bharati International School Today</h2>
+        <p class="fs-5 mb-5 mx-auto" style="max-width: 700px; opacity: 0.9;">Take the first step towards an exceptional educational journey for your child. Admissions for the academic year {% if site_config %}{{ site_config.current_academic_session }}{% endif %} are now open.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'admission' %}" class="btn btn-warning btn-lg rounded-pill px-5 fw-bold text-dark shadow-lg">Apply Now</a>
+            <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold">Contact Us</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; 
+
+        // Intersection Observer to trigger counter animation when in view
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = target / speed;
+
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 15);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+
+                    updateCount();
+                    observer.unobserve(counter); // Only animate once
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+    });
+</script>
+{% endblock %}

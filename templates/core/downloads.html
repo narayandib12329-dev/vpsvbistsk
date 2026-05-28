@@ -1,0 +1,79 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Downloads - VBIS Tinsukia{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header position-relative" style="background-image: linear-gradient(rgba(0, 48, 102, 0.85), rgba(0, 48, 102, 0.85)), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1422&auto=format&fit=crop'); padding: 80px 0;">
+    <div class="container position-relative z-1 text-center">
+        <h1 class="display-4 fw-bold mb-3 text-white">Important Downloads</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center bg-transparent p-0 m-0">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning text-decoration-none fw-bold">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Downloads</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Downloads Section -->
+<section class="py-5 bg-light min-vh-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-10 mx-auto">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="card-header bg-primary text-white p-4">
+                        <h4 class="mb-0 fw-bold"><i class="fas fa-folder-open me-2"></i> Document Center</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if files %}
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="px-4 py-3 text-muted fw-bold">Title</th>
+                                        <th class="py-3 text-muted fw-bold d-none d-md-table-cell">Description</th>
+                                        <th class="py-3 text-muted fw-bold">Date Uploaded</th>
+                                        <th class="px-4 py-3 text-muted fw-bold text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for doc in files %}
+                                    <tr>
+                                        <td class="px-4 py-3 fw-semibold text-dark">
+                                            <i class="{% if doc.external_url and not doc.file %}fas fa-link text-info{% else %}fas fa-file-pdf text-danger{% endif %} me-2"></i> {{ doc.title }}
+                                        </td>
+                                        <td class="py-3 text-muted small d-none d-md-table-cell">{{ doc.description|default:"-"|truncatechars:100 }}</td>
+                                        <td class="py-3 text-secondary small">{{ doc.uploaded_at|date:"M d, Y" }}</td>
+                                        <td class="px-4 py-3 text-end">
+                                            <a href="{{ doc.get_link }}" target="_blank" class="btn btn-warning btn-sm rounded-pill fw-bold hover-lift" style="white-space: nowrap;">
+                                                <i class="{% if doc.external_url and not doc.file %}fas fa-external-link-alt{% else %}fas fa-download{% endif %} me-1"></i> {% if doc.external_url and not doc.file %}Open{% else %}Download{% endif %}
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center p-5">
+                            <i class="fas fa-file-archive display-1 text-muted mb-3" style="opacity: 0.2;"></i>
+                            <h4 class="text-muted fw-bold">No downloads available</h4>
+                            <p class="text-muted">Important forms, documents, and newsletters will be added here.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 48, 102, 0.1) !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    {% if fee_payment.banner_image or fee_payment.banner_image_url %}
+                        <img src="{{ fee_payment.get_banner }}" class="img-fluid rounded mb-4" alt="Fee Payment Banner">
+                    {% endif %}
+                    
+                    <h2 class="mb-4">{{ fee_payment.title }}</h2>
+                    <p class="lead text-muted mb-4">{{ fee_payment.description }}</p>
+                    
+                    {% if fee_payment.instructions %}
+                        <div class="mb-4">
+                            <h3>Instructions</h3>
+                            <p>{{ fee_payment.instructions|linebreaks }}</p>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="text-center">
+                        <a href="{{ fee_payment.payment_url }}" target="_blank" class="btn btn-primary btn-lg">
+                            {{ fee_payment.button_text }}
+                        </a>
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-top">
+                        <small class="text-muted">
+                            For any payment-related queries, please contact the school accounts office.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

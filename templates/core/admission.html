@@ -1,0 +1,138 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Admission - VBIS Tinsukia{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header position-relative" style="background-image: linear-gradient(rgba(0, 48, 102, 0.85), rgba(0, 48, 102, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1470&auto=format&fit=crop');">
+    <div class="container position-relative z-1">
+        <h1 class="display-4 fw-bold mb-3 animation-pulse" style="animation-iteration-count: 1;">Admissions Dashboard</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Admission</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="position-absolute bottom-0 w-100" style="height: 50px; background: white; clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 100%);"></div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        
+        <div class="row gx-5">
+            <!-- Left Column: Info -->
+            <div class="col-lg-7 mb-5 mb-lg-0">
+                <h6 class="text-primary text-uppercase fw-bold ls-1 mb-2">Join Our Family</h6>
+                <h2 class="display-6 fw-bold mb-4">Admission Process & Eligibility</h2>
+                <p class="lead text-muted mb-5">We are thrilled that you are considering Vidya Bharati International School for your child's education. Follow these simple steps to enroll.</p>
+                
+                <div class="card mb-4 border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4 d-flex">
+                        <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-4 shadow" style="width: 50px; height: 50px; min-width: 50px;">
+                            <h4 class="m-0 fw-bold">1</h4>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Submit Inquiry</h5>
+                            <p class="text-muted mb-0">Fill out the online application form to the right or download the physical PDF form to express interest.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4 border-0 shadow-sm rounded-4 border-start border-4 border-warning">
+                    <div class="card-body p-4 d-flex">
+                        <div class="bg-warning text-dark rounded-circle d-flex justify-content-center align-items-center me-4 shadow" style="width: 50px; height: 50px; min-width: 50px;">
+                            <h4 class="m-0 fw-bold">2</h4>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Campus Visit & Interaction</h5>
+                            <p class="text-muted mb-0">Our admission counselor will contact you to schedule a campus tour and child interaction session.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-5 border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4 d-flex">
+                        <div class="bg-success text-white rounded-circle d-flex justify-content-center align-items-center me-4 shadow" style="width: 50px; height: 50px; min-width: 50px;">
+                            <h4 class="m-0 fw-bold">3</h4>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Document Verification & Fees</h5>
+                            <p class="text-muted mb-0">Submit birth certificates, previous mark sheets (if applicable), and complete the fee payment to secure the seat.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- Right Column: Form -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden position-sticky" style="top: 100px;">
+                    <div class="card-header bg-primary text-white py-4 px-4 border-0">
+                        <h4 class="fw-bold m-0"><i class="fas fa-paper-plane me-2 text-warning"></i> Apply Now</h4>
+                        <p class="small mb-0 mt-1" style="opacity: 0.8;">Fill the details below to generate an inquiry.</p>
+                    </div>
+                    <div class="card-body p-4 bg-white">
+                        {% if messages %}
+                        <div class="mb-4">
+                            {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show border-0 shadow-sm" role="alert">
+                                <strong><i class="fas fa-info-circle me-2"></i></strong> {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <form action="{% url 'admission' %}" method="POST">
+                            {% csrf_token %}
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-muted small">Student's Full Name <span class="text-danger">*</span></label>
+                                <input type="text" name="student_name" class="form-control form-control-lg fs-6 bg-light border-0" required placeholder="Ex: Rahul Sharma">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-muted small">Parent/Guardian Name <span class="text-danger">*</span></label>
+                                <input type="text" name="parent_name" class="form-control form-control-lg fs-6 bg-light border-0" required placeholder="Ex: Amit Sharma">
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-muted small">Email Address <span class="text-danger">*</span></label>
+                                    <input type="email" name="email" class="form-control form-control-lg fs-6 bg-light border-0" required placeholder="mail@example.com">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold text-muted small">Phone Number <span class="text-danger">*</span></label>
+                                    <input type="tel" name="phone" class="form-control form-control-lg fs-6 bg-light border-0" required placeholder="+91 0000 00000">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-muted small">Class Applying For <span class="text-danger">*</span></label>
+                                <select name="class_applying_for" class="form-select form-select-lg fs-6 bg-light border-0" required>
+                                    <option value="" disabled selected>Select class</option>
+                                    <option value="Nursery">Nursery / Prep</option>
+                                    <option value="Primary (I-V)">Primary (I-V)</option>
+                                    <option value="Middle (VI-VIII)">Middle (VI-VIII)</option>
+                                    <option value="Secondary (IX-X)">Secondary (IX-X)</option>
+                                    <option value="Senior Secondary (XI-XII)">Senior Secondary (XI-XII)</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-muted small">Previous School (If any)</label>
+                                <input type="text" name="previous_school" class="form-control form-control-lg fs-6 bg-light border-0" placeholder="Ex: Delhi Public School">
+                            </div>
+
+                            <button type="submit" class="btn btn-warning w-100 btn-lg fw-bold rounded-pill text-dark shadow-sm">
+                                Submit Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
